@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #0e0e0e;
+  --color-card: #131313;
+  --color-surface: #1a1a1a;
+  --color-fg: #ffffff;
+  --color-muted: #a0a0a0;
+  --color-accent: #d6321e;
+  --color-accent-text: #ee4b35;
+  --color-accent-hover: #ea402b;
+  --color-line: #272727;
+  --font-display: var(--font-inter-tight), sans-serif;
+  --font-sans: var(--font-barlow), sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; background: var(--color-bg); color-scheme: dark; }
+body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+::selection { background: var(--color-accent); color: #fff; }
+
+@layer components {
+  .shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; line-height: 0.95; text-wrap: balance; }
+  .h2 { font-size: clamp(1.875rem, 8.5vw, 2.5rem); }
+  @media (min-width: 48rem) { .h2 { font-size: clamp(2.5rem, 5vw, 3.75rem); } }
+  .label { display: flex; align-items: center; gap: 0.625rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-text); }
+  .label::before { content: ""; width: 0.4rem; height: 0.4rem; background: currentColor; flex: none; }
+  .scroller { scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+@keyframes unveil { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.unveil { animation: unveil 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
